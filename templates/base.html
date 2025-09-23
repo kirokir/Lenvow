@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Lenvow Studios{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-beige': '#f5f1ea',
+                        'brand-cream': '#ffffff',
+                        'brand-dark': '#2c2a29',
+                        'brand-accent': '#d9b99b',
+                    },
+                    fontFamily: {
+                        'heading': ['"Playfair Display"', 'serif'],
+                        'body': ['"Cormorant Garamond"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body class="bg-brand-beige text-brand-dark font-body dark:bg-brand-dark dark:text-brand-beige">
+
+    <header class="sticky top-0 z-40 bg-brand-beige/80 backdrop-blur-md dark:bg-brand-dark/80">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+            <a href="{% url 'core:home' %}" class="flex items-center space-x-2"><span class="font-heading text-2xl">Lenvow</span></a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="{% url 'core:home' %}" class="nav-link">Home</a>
+                <a href="{% url 'portfolio:portfolio_list' %}" class="nav-link">Portfolio</a>
+                <a href="{% url 'core:about' %}" class="nav-link">About</a>
+                <a href="{% url 'blog:blog_index' %}" class="nav-link">Blog</a>
+                <a href="{% url 'core:faq' %}" class="nav-link">FAQ</a>
+                <a href="{% url 'core:contact' %}" class="nav-link">Contact</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-4">
+                <button id="darkModeToggle" class="p-2 rounded-full hover:bg-black/10 dark:hover:bg-white/10"><span class="dark:hidden">🌙</span><span class="hidden dark:inline">☀️</span></button>
+                <a href="{% url 'core:contact' %}" class="primary-button">Book Session</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden p-2 z-50"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg></button>
+        </nav>
+    </header>
+
+    <div id="menu-overlay" class="fixed inset-0 bg-black/50 z-40 hidden"></div>
+    <div id="mobile-menu" class="fixed top-0 right-0 h-full w-4/5 max-w-sm bg-brand-cream dark:bg-brand-dark z-50 transform translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="flex flex-col h-full p-6"><div class="flex justify-between items-center mb-8"><a href="{% url 'core:home' %}" class="flex items-center space-x-2"><span class="font-heading text-2xl">Lenvow</span></a><button id="close-menu-button" class="p-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button></div><nav class="flex flex-col space-y-4 text-center"><a href="{% url 'core:home' %}" class="mobile-nav-link">Home</a><a href="{% url 'portfolio:portfolio_list' %}" class="mobile-nav-link">Portfolio</a><a href="{% url 'core:about' %}" class="mobile-nav-link">About</a><a href="{% url 'blog:blog_index' %}" class="mobile-nav-link">Blog</a><a href="{% url 'core:faq' %}" class="mobile-nav-link">FAQ</a><a href="{% url 'core:contact' %}" class="mobile-nav-link">Contact</a></nav><div class="mt-auto pt-8 border-t border-gray-200 dark:border-white/20 text-center"><a href="{% url 'core:contact' %}" class="primary-button w-full block mb-4">Book Session</a><button id="darkModeToggleMobile" class="p-2 rounded-full hover:bg-black/10 dark:hover:bg-white/10 mx-auto"><span class="dark:hidden">🌙</span><span class="hidden dark:inline">☀️</span></button></div></div>
+    </div>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-brand-dark text-brand-beige py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+            <div class="space-y-4">
+                <a href="{% url 'core:home' %}" class="flex items-center space-x-2"><span class="font-heading text-2xl">Lenvow</span></a>
+                <p>{{ site_config.footer_tagline }}</p>
+                <p>Tel: {{ site_config.phone_number }}</p>
+                <p>Email: {{ site_config.email }}</p>
+                <p>{{ site_config.address|linebreaksbr }}</p>
+            </div>
+            <div>
+                <h3 class="font-heading text-lg font-bold uppercase tracking-wider">Navigation</h3>
+                <ul class="mt-4 space-y-2">
+                    <li><a href="{% url 'core:home' %}" class="footer-link">Home</a></li>
+                    <li><a href="{% url 'portfolio:portfolio_list' %}" class="footer-link">Portfolio</a></li>
+                    <li><a href="{% url 'core:about' %}" class="footer-link">About</a></li>
+                    <li><a href="{% url 'blog:blog_index' %}" class="footer-link">Blog</a></li>
+                    <li><a href="{% url 'core:faq' %}" class="footer-link">FAQ</a></li>
+                    <li><a href="{% url 'core:contact' %}" class="footer-link">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-heading text-lg font-bold uppercase tracking-wider">Services</h3>
+                <ul class="mt-4 space-y-2">
+                    {% for service in services %}<li><span class="text-white/70">{{ service.name }}</span></li>{% empty %}<li><span class="text-white/70">Services coming soon.</span></li>{% endfor %}
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-heading text-lg font-bold uppercase tracking-wider">Stay Updated</h3>
+                <p class="mt-4">Subscribe for latest work and photography tips.</p>
+                <form class="mt-4 flex"><input type="email" placeholder="Enter your email" class="footer-input"><button type="submit" class="primary-button -ml-1">Subscribe</button></form>
+                <div class="mt-6">
+                    <h4 class="font-heading text-lg font-bold uppercase tracking-wider">Hours</h4>
+                    <p class="mt-2 whitespace-pre-line">{{ site_config.hours_text }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="mt-16 pt-8 border-t border-white/20 text-center text-white/50">
+            <p>&copy; {% now "Y" %} Lenvow Studios. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/{{ site_config.whatsapp_number }}" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:scale-110 transition-transform">
+        <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.487 5.235 3.487 8.413 0 6.557-5.338 11.892-11.894 11.892-1.99 0-3.903-.52-5.58-1.45L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 4.315 1.731 6.086l.001.004l-1.03 3.752l3.847-1.027zm-1.023-7.404c-.09-.148-.281-.231-.482-.231-.224-.001-.443.078-.6.223-.179.16-.395.378-.574.595-.213.255-.426.516-.57.784-.132.25-.195.494-.195.784s.062.595.223.82c.16.224.378.463.595.679.217.217.477.458.795.734.552.476 1.14 1.004 1.84 1.37c.862.45 1.733.638 2.531.638.381.001.758-.063 1.11-.195.488-.182.955-.516 1.292-1.004.337-.488.516-1.05.516-1.676-.001-.25-.062-.482-.195-.708-.132-.224-.316-.402-.533-.516-.217-.113-.477-.16-.758-.16s-.533.047-.75.16c-.217.113-.418.281-.574.482-.156.201-.299.426-.337.595s-.062.378-.062.516c0 .148.017.281.062.402.046.122.148.231.299.316.201.113.434.132.679.062s.477-.195.679-.378c.201-.182.368-.402.496-.656.129-.255.195-.533.195-.82 0-.281-.062-.552-.195-.795-.132-.241-.316-.458-.552-.626-.237-.168-.516-.255-.82-.255s-.595.078-.838.223z"/></svg>
+    </a>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

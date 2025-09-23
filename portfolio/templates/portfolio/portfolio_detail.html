@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ project.title }} | Lenvow Portfolio{% endblock %}
+
+{% block content %}
+<main class="bg-brand-beige py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto">
+        <!-- Cover Image -->
+        <div class="w-full h-96 rounded-xl overflow-hidden shadow-2xl mb-12">
+            <img src="{{ project.cover_image.url }}" alt="{{ project.title }}" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Project Details -->
+        <div class="text-center mb-12">
+            <h1 class="font-display text-6xl text-brand-dark">{{ project.title }}</h1>
+            <p class="font-body text-2xl text-brand-dark/70 mt-2">{{ project.date|date:"F d, Y" }}</p>
+        </div>
+
+        <!-- Markdown Description -->
+        <div class="prose prose-lg max-w-none mx-auto font-body text-brand-dark/90 mb-16">
+            {{ project.description_html|safe }}
+        </div>
+
+        <!-- Gallery Section -->
+        <div>
+            <h2 class="font-display text-4xl text-brand-dark text-center mb-8">Gallery</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for image in project.gallery_images.all %}
+                <div class="rounded-lg overflow-hidden shadow-lg">
+                    <img src="{{ image.image.url }}" alt="{{ image.alt_text }}" class="w-full h-auto object-cover">
+                </div>
+                {% empty %}
+                <p class="col-span-full font-body text-center text-xl text-brand-dark/70">No additional gallery images for this project.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

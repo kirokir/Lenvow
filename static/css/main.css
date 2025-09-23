@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    .primary-button {
+        @apply bg-brand-dark text-brand-beige font-heading px-6 py-3 rounded-full hover:bg-opacity-80 transition-colors;
+    }
+    .secondary-button {
+        @apply bg-transparent border border-brand-dark text-brand-dark font-heading px-6 py-3 rounded-full hover:bg-brand-dark hover:text-brand-beige transition-colors;
+    }
+    .primary-button-light {
+        @apply bg-brand-beige text-brand-dark font-heading px-6 py-3 rounded-full hover:bg-opacity-80 transition-colors;
+    }
+    .secondary-button-light {
+        @apply bg-transparent border border-brand-beige text-brand-beige font-heading px-6 py-3 rounded-full hover:bg-brand-beige hover:text-brand-dark transition-colors;
+    }
+    .card {
+        @apply bg-brand-cream rounded-lg shadow-lg overflow-hidden;
+    }
+    .nav-link {
+        @apply font-body text-lg hover:text-brand-accent transition-colors;
+    }
+    .mobile-nav-link {
+        @apply block font-body text-2xl py-3 text-center text-brand-dark hover:bg-brand-accent hover:text-brand-cream rounded-lg;
+    }
+    .footer-link {
+        @apply hover:text-brand-accent transition-colors;
+    }
+    .footer-input {
+        @apply w-full bg-white/10 text-brand-beige placeholder-white/50 px-4 py-2 rounded-l-full focus:outline-none focus:ring-2 focus:ring-brand-accent;
+    }
+    .contact-input {
+        @apply w-full mt-1 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-accent;
+    }
+    .contact-label {
+        @apply block text-sm font-heading text-left;
+    }
+}
+
+@layer utilities {
+    .text-shadow {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    .text-shadow-sm {
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+    
+    /* NEW: Custom Scrollbar Styling */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #f5f1ea; /* brand-beige */
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #2c2a29; /* brand-dark */
+        border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #4a4644;
+    }
+
+    /* NEW: Slide-in Menu Open State */
+    .menu-open {
+        transform: translateX(0);
+    }
+}

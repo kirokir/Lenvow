@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Story | Lenvow Studios{% endblock %}
+
+{% block content %}
+<section class="py-24 text-center">
+    <div class="max-w-4xl mx-auto px-4">
+        <h1 class="font-heading text-6xl">{{ about_content.headline }}</h1>
+        <p class="mt-6 text-2xl leading-relaxed">{{ about_content.body_text }}</p>
+    </div>
+</section>
+
+<section class="py-24 bg-brand-beige">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <h2 class="font-heading text-5xl">Meet the Team</h2>
+        <p class="font-body text-2xl mt-4">The creative minds behind the lens.</p>
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+            {% for member in team_members %}
+            <div class="card p-8 text-center">
+                <img src="{{ member.photo.url }}" alt="{{ member.name }}" class="w-32 h-32 rounded-full object-cover mx-auto">
+                <h3 class="font-heading text-2xl mt-6">{{ member.name }}</h3>
+                <p class="font-body text-lg text-brand-accent">{{ member.role }}</p>
+                <p class="mt-4 text-gray-700">{{ member.bio }}</p>
+            </div>
+            {% empty %}
+            <p class="col-span-full">Team member details are coming soon.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

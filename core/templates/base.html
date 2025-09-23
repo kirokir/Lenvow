@@ -1,0 +1,132 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Lenvow Studios{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-beige': '#f5f1ea',
+                        'brand-cream': '#ffffff',
+                        'brand-dark': '#2c2a29',
+                        'brand-accent': '#d9b99b',
+                    },
+                    fontFamily: {
+                        'heading': ['"Playfair Display"', 'serif'],
+                        'body': ['"Cormorant Garamond"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body class="bg-brand-beige text-brand-dark font-body">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-brand-beige/80 backdrop-blur-md">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+            <a href="{% url 'core:home' %}" class="flex items-center space-x-2">
+                <img src="{% static 'img/logo.svg' %}" alt="Lenvow Logo" class="h-8 w-8">
+                <span class="font-heading text-2xl">Lenvow</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="{% url 'core:home' %}" class="nav-link">Home</a>
+                <a href="{% url 'portfolio:portfolio_list' %}" class="nav-link">Portfolio</a>
+                <a href="{% url 'core:about' %}" class="nav-link">About</a>
+                <a href="{% url 'blog:blog_index' %}" class="nav-link">Blog</a>
+                <a href="{% url 'core:faq' %}" class="nav-link">FAQ</a>
+                <a href="{% url 'core:contact' %}" class="nav-link">Contact</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-4">
+                <button id="darkModeToggle" class="p-2 rounded-full hover:bg-black/10">🌙</button>
+                <a href="#" class="primary-button">Book Session</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden p-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="{% url 'core:home' %}" class="mobile-nav-link">Home</a>
+            <a href="{% url 'portfolio:portfolio_list' %}" class="mobile-nav-link">Portfolio</a>
+            <a href="{% url 'core:about' %}" class="mobile-nav-link">About</a>
+            <a href="{% url 'blog:blog_index' %}" class="mobile-nav-link">Blog</a>
+            <a href="{% url 'core:faq' %}" class="mobile-nav-link">FAQ</a>
+            <a href="{% url 'core:contact' %}" class="mobile-nav-link">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-brand-beige py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+            <!-- Col 1: Brand & Contact -->
+            <div class="space-y-4">
+                <a href="{% url 'core:home' %}" class="flex items-center space-x-2">
+                    <img src="{% static 'img/logo-light.svg' %}" alt="Lenvow Logo" class="h-8 w-8">
+                    <span class="font-heading text-2xl">Lenvow</span>
+                </a>
+                <p>Capturing life's most beautiful moments with artistry, passion, and precision.</p>
+                <p>{{ site_config.phone_number }}</p>
+                <p>{{ site_config.email }}</p>
+                <p>{{ site_config.address }}</p>
+            </div>
+            <!-- Col 2: Navigation -->
+            <div>
+                <h3 class="font-heading text-lg">NAVIGATION</h3>
+                <ul class="mt-4 space-y-2">
+                    <li><a href="{% url 'core:home' %}" class="footer-link">Home</a></li>
+                    <li><a href="{% url 'portfolio:portfolio_list' %}" class="footer-link">Portfolio</a></li>
+                    <li><a href="{% url 'core:about' %}" class="footer-link">About</a></li>
+                    <li><a href="{% url 'core:faq' %}" class="footer-link">FAQ</a></li>
+                    <li><a href="{% url 'core:contact' %}" class="footer-link">Contact</a></li>
+                </ul>
+            </div>
+            <!-- Col 3: Services -->
+            <div>
+                <h3 class="font-heading text-lg">SERVICES</h3>
+                <ul class="mt-4 space-y-2">
+                    {% for service in services %}
+                    <li><span class="footer-link">{{ service.name }}</span></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <!-- Col 4: Stay Updated -->
+            <div>
+                <h3 class="font-heading text-lg">STAY UPDATED</h3>
+                <p class="mt-4">Subscribe for latest work and photography tips.</p>
+                <form class="mt-4 flex">
+                    <input type="email" placeholder="Enter your email" class="footer-input">
+                    <button type="submit" class="primary-button -ml-1">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="mt-16 pt-8 border-t border-white/20 text-center text-white/50">
+            <p>&copy; {% now "Y" %} Lenvow Studios. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/{{ site_config.whatsapp_number }}" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:scale-110 transition-transform">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657A8 8 0 0112 20a8 8 0 01-5.657-2.343m-2.828-2.828A8 8 0 014 12a8 8 0 012.343-5.657m11.314 0A8 8 0 0120 12a8 8 0 01-2.343 5.657m0 0l-2.828-2.828" /></svg>
+    </a>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

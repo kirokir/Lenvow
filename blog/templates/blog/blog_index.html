@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}From the Journal | Lenvow{% endblock %}
+
+{% block content %}
+<main class="bg-brand-beige py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto text-center">
+        <h1 class="font-display text-5xl text-brand-dark mb-4">From the Journal</h1>
+        <p class="font-body text-2xl text-brand-dark/80 mb-12">Tips, stories, and insights from our studio.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for post in posts %}
+            <a href="{{ post.get_absolute_url }}" class="group card text-left">
+                <div class="overflow-hidden rounded-lg">
+                    <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="p-6">
+                    <h3 class="font-display text-2xl text-brand-dark mb-2">{{ post.title }}</h3>
+                    <p class="font-body text-lg text-brand-dark/70 mb-4">{{ post.excerpt }}</p>
+                    <span class="font-body text-md text-brand-dark/60">{{ post.date|date:"F d, Y" }}</span>
+                </div>
+            </a>
+            {% empty %}
+            <p class="col-span-full font-body text-xl text-brand-dark/80">Our journal is empty for now. Please check back for updates!</p>
+            {% endfor %}
+        </div>
+    </div>
+</main>
+{% endblock %}

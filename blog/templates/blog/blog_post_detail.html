@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }} | Lenvow Journal{% endblock %}
+
+{% block content %}
+<main class="bg-brand-beige py-16 px-4 sm:px-6 lg:px-8">
+    <article class="max-w-4xl mx-auto">
+        <!-- Featured Image -->
+        <div class="w-full h-96 rounded-xl overflow-hidden shadow-2xl mb-12">
+            <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Post Header -->
+        <div class="text-center mb-12">
+            <h1 class="font-display text-6xl text-brand-dark">{{ post.title }}</h1>
+            <p class="font-body text-2xl text-brand-dark/70 mt-2">{{ post.date|date:"F d, Y" }}</p>
+        </div>
+
+        <!-- Markdown Body Content -->
+        <div class="prose prose-xl max-w-none mx-auto font-body text-brand-dark/90">
+            {{ post.body_html|safe }}
+        </div>
+    </article>
+</main>
+{% endblock %}

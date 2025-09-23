@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us | Lenvow Studios{% endblock %}
+
+{% block content %}
+<section class="py-24">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+        <h1 class="font-heading text-6xl">Let's Create Together</h1>
+        <p class="font-body text-2xl mt-4">We'd love to hear about your vision. Fill out the form below or contact us directly.</p>
+    </div>
+    <div class="max-w-2xl mx-auto px-4 mt-12">
+        <form method="post" class="card p-8 space-y-6">
+            {% csrf_token %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="text-center p-3 rounded-lg bg-green-100 text-green-800">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            <div>
+                <label for="id_full_name" class="contact-label">Full Name</label>
+                <input type="text" name="full_name" id="id_full_name" required class="contact-input">
+            </div>
+            <div>
+                <label for="id_email" class="contact-label">Email Address</label>
+                <input type="email" name="email" id="id_email" required class="contact-input">
+            </div>
+            <div>
+                <label for="id_message" class="contact-label">Message</label>
+                <textarea name="message" id="id_message" rows="6" required class="contact-input"></textarea>
+            </div>
+            <div class="text-center">
+                <button type="submit" class="primary-button">Send Message</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}```
+
+---
+
+### **Phase 6: Static Files (CSS & JS)**
+
+The crucial styling and interactivity.
+
+#### `static/css/main.css` (Update)
+
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    .primary-button {
+        @apply bg-brand-dark text-brand-beige font-heading px-6 py-3 rounded-full hover:bg-opacity-80 transition-colors;
+    }
+    .secondary-button {
+        @apply bg-transparent border border-brand-dark text-brand-dark font-heading px-6 py-3 rounded-full hover:bg-brand-dark hover:text-brand-beige transition-colors;
+    }
+    .primary-button-light {
+        @apply bg-brand-beige text-brand-dark font-heading px-6 py-3 rounded-full hover:bg-opacity-80 transition-colors;
+    }
+    .secondary-button-light {
+        @apply bg-transparent border border-brand-beige text-brand-beige font-heading px-6 py-3 rounded-full hover:bg-brand-beige hover:text-brand-dark transition-colors;
+    }
+    .card {
+        @apply bg-brand-cream rounded-lg shadow-lg overflow-hidden;
+    }
+    .nav-link {
+        @apply font-body text-lg hover:text-brand-accent transition-colors;
+    }
+    .mobile-nav-link {
+        @apply block font-body text-lg p-4 text-center hover:bg-black/10;
+    }
+    .footer-link {
+        @apply hover:text-brand-accent transition-colors;
+    }
+    .footer-input {
+        @apply w-full bg-white/10 text-brand-beige placeholder-white/50 px-4 py-2 rounded-l-full focus:outline-none focus:ring-2 focus:ring-brand-accent;
+    }
+    .contact-input {
+        @apply w-full mt-1 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-accent;
+    }
+    .contact-label {
+        @apply block text-sm font-heading text-left;
+    }
+}
+
+@layer utilities {
+    .text-shadow {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    .text-shadow-sm {
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+}

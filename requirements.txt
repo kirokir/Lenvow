@@ -1,0 +1,16 @@
+# Django & Server
+Django==5.0.7
+gunicorn==22.0.0
+whitenoise==6.7.0
+
+# Database & Environment
+dj-database-url==2.1.0
+psycopg2-binary==2.9.9
+python-dotenv==1.0.1
+
+# Utilities
+Pillow==10.3.0
+Markdown==3.6 
+# Note: django-tinymce has been removed.
+# Note: cloudinary and related packages can be removed if not using Cloudinary for media.
+asgiref==3.8.1

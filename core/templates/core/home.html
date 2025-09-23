@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Capturing Life's Precious Moments | Lenvow Studios{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative h-screen flex items-center justify-center text-center text-white">
+    <div class="absolute inset-0 bg-black/50 z-10"></div>
+    {% if hero_content.hero_video %}
+        <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover">
+            <source src="{{ hero_content.hero_video.url }}" type="video/mp4">
+        </video>
+    {% elif hero_content.hero_image %}
+        <img src="{{ hero_content.hero_image.url }}" alt="Professional Photography Session" class="absolute inset-0 w-full h-full object-cover">
+    {% endif %}
+    <div class="relative z-20 px-4">
+        <h1 class="font-heading text-6xl md:text-8xl text-shadow">{{ hero_content.headline }}</h1>
+        <p class="font-body text-2xl md:text-3xl mt-4 max-w-3xl mx-auto text-shadow-sm">{{ hero_content.subtitle }}</p>
+        <div class="mt-8 space-x-4">
+            <a href="{% url 'portfolio:portfolio_list' %}" class="primary-button-light">View Our Work</a>
+            <a href="{% url 'core:contact' %}" class="secondary-button-light">Book a Session</a>
+        </div>
+    </div>
+</section>
+
+<!-- About Section Teaser -->
+<section class="py-24">
+    <div class="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+        <div>
+            <h2 class="font-heading text-5xl">{{ about_content.headline }}</h2>
+            <p class="mt-6 text-xl leading-relaxed">{{ about_content.body_text|truncatewords:40 }}</p>
+            <div class="mt-8 space-x-4">
+                <a href="{% url 'core:about' %}" class="primary-button">Our Story</a>
+                <a href="{% url 'portfolio:portfolio_list' %}" class="secondary-button">View Our Work</a>
+            </div>
+        </div>
+        <div>
+            {% if about_content.image %}
+                <img src="{{ about_content.image.url }}" alt="Lenvow Studio" class="rounded-lg shadow-xl">
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Work Section -->
+<section class="py-24 bg-brand-cream dark:bg-brand-dark/50">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <h2 class="font-heading text-5xl">Featured Work</h2>
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for project in featured_projects %}
+            <a href="{{ project.get_absolute_url }}" class="card group text-left">
+                {% if project.cover_image %}
+                <div class="aspect-w-3 aspect-h-4 bg-gray-200 rounded-t-lg">
+                    <img src="{{ project.cover_image.url }}" alt="{{ project.title }}" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+                </div>
+                {% endif %}
+                <div class="p-6">
+                    <h3 class="font-heading text-2xl">{{ project.title }}</h3>
+                    <p class="font-body text-lg text-gray-600 dark:text-gray-400">{{ project.date|date:"F Y" }}</p>
+                </div>
+            </a>
+            {% empty %}
+            <p class="col-span-full font-body text-xl">Our featured work is coming soon. Please check back later!</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-24">
+    <div class="max-w-5xl mx-auto px-4 text-center">
+        <h2 class="font-heading text-5xl">What Our Clients Say</h2>
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+            {% for testimonial in testimonials %}
+            <div class="card p-8">
+                <div class="flex justify-center text-yellow-500 mb-4 text-2xl">
+                    {% for i in "x"|ljust:testimonial.rating %}★{% endfor %}
+                </div>
+                <blockquote class="font-body text-2xl italic leading-relaxed">"{{ testimonial.quote }}"</blockquote>
+                <div class="mt-6 flex items-center justify-center">
+                    {% if testimonial.image %}
+                    <img src="{{ testimonial.image.url }}" alt="{{ testimonial.author }}" class="w-16 h-16 rounded-full object-cover mr-4">
+                    {% endif %}
+                    <div>
+                        <p class="font-heading text-xl">{{ testimonial.author }}</p>
+                        <p class="font-body text-gray-600 dark:text-gray-400 text-lg">{{ testimonial.role }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="col-span-full font-body text-xl">Client testimonials will be featured here soon.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

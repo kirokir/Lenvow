@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Portfolio | Lenvow{% endblock %}
+
+{% block content %}
+<main class="bg-brand-beige py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto text-center">
+        <h1 class="font-display text-5xl text-brand-dark mb-4">Our Portfolio</h1>
+        <p class="font-body text-2xl text-brand-dark/80 mb-12">A collection of our favorite moments.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for project in projects %}
+            <a href="{{ project.get_absolute_url }}" class="group card">
+                <div class="overflow-hidden rounded-lg">
+                    <img src="{{ project.cover_image.url }}" alt="{{ project.title }}" class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="p-6">
+                    <h3 class="font-display text-2xl text-brand-dark">{{ project.title }}</h3>
+                    <p class="font-body text-lg text-brand-dark/70">{{ project.date|date:"F Y" }}</p>
+                </div>
+            </a>
+            {% empty %}
+            <p class="col-span-full font-body text-xl text-brand-dark/80">Our portfolio is currently being curated. Please check back soon!</p>
+            {% endfor %}
+        </div>
+    </div>
+</main>
+{% endblock %}
